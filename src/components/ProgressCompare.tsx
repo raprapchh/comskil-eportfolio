@@ -1,0 +1,47 @@
+import { works, type ProgressRow } from "@/data/comskil";
+
+// Link a before/after claim to the work that proves it (rubric criterion 4: credibility).
+function Evidence({ id }: { id?: string }) {
+  const work = works.find((w) => w.id === id);
+  if (!work) return null;
+  return (
+    <a
+      href={`#work-${work.id}`}
+      aria-label={`See the work: ${work.title}`}
+      className="mt-2 block font-space text-xs uppercase tracking-widest text-foreground/70 underline decoration-accent underline-offset-4 hover:text-accent"
+    >
+      See the work <span aria-hidden>↑</span>
+    </a>
+  );
+}
+
+export function ProgressCompare({ rows }: { rows: ProgressRow[] }) {
+  return (
+    <div className="divide-y divide-foreground/10 border-y border-foreground/10">
+      {rows.map((row) => (
+        <div
+          key={row.area}
+          data-progress
+          className="grid gap-4 py-6 md:grid-cols-[8rem_1fr_auto_1fr] md:items-baseline md:gap-8"
+        >
+          <h3 className="font-syne text-lg font-bold">{row.area}</h3>
+          <div className="text-sm leading-relaxed text-foreground/70">
+            <span className="block font-space text-xs uppercase tracking-widest text-foreground/70">
+              Before (September)
+            </span>
+            {row.before}
+            <Evidence id={row.beforeWork} />
+          </div>
+          <span aria-hidden className="hidden text-accent md:block">
+            →
+          </span>
+          <div className="text-sm leading-relaxed">
+            <span className="block font-space text-xs uppercase tracking-widest text-accent">After (December)</span>
+            {row.after}
+            <Evidence id={row.afterWork} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

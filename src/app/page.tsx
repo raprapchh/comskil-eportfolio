@@ -1,0 +1,107 @@
+import Image from "next/image";
+import portrait from "@/assets/raphael-portrait.jpg";
+import { LessonCard } from "@/components/LessonCard";
+import { ProgressCompare } from "@/components/ProgressCompare";
+import { Reveal } from "@/components/Reveal";
+import { Section } from "@/components/Section";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNav, sections } from "@/components/SiteNav";
+import { WorkCard } from "@/components/WorkCard";
+import {
+  about,
+  closing,
+  lessons,
+  periods,
+  progress,
+  reflections,
+  works,
+} from "@/data/comskil";
+
+const label = (id: string) => sections.find((s) => s.id === id)!.label;
+const subheading = "font-space text-xs uppercase tracking-widest text-foreground/70";
+
+export default function Home() {
+  return (
+    <>
+      <SiteNav />
+      <main id="main">
+        <section id="hero" data-tone="green" aria-labelledby="hero-title" className="scroll-mt-14">
+          <div className="mx-auto max-w-5xl px-6 pt-12 pb-24 md:pt-20">
+            <div className="flex flex-col gap-10 lg:flex-row-reverse lg:items-end lg:justify-between">
+              <Image
+                src={portrait}
+                alt="Portrait of Raphael Antoine Chanliongco"
+                preload
+                sizes="(min-width: 1024px) 18rem, 10rem"
+                className="w-40 shrink-0 rounded-sm lg:w-72"
+              />
+              <div>
+                <p className="font-space text-xs uppercase tracking-widest text-accent">
+                  COMSKIL E-Portfolio, AY 2026-2027 Term 1
+                </p>
+                <h1
+                  id="hero-title"
+                  className="mt-4 font-syne text-4xl font-bold tracking-tighter sm:text-6xl lg:text-7xl"
+                >
+                  Raphael Antoine Chanliongco
+                </h1>
+              </div>
+            </div>
+            <Reveal className="mt-16">
+              <p className="max-w-3xl text-lg leading-relaxed text-foreground/80">{about}</p>
+            </Reveal>
+          </div>
+        </section>
+
+          {periods.map((period, p) => (
+            <Section
+              key={period.id}
+              id={period.id}
+              title={period.label}
+              eyebrow={String(p + 1).padStart(2, "0")}
+              tone={p % 2 === 0 ? "paper" : "green"}
+            >
+              <div data-period={period.id}>
+                <h3 className={subheading}>Lesson highlights</h3>
+                <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {lessons
+                    .filter((lesson) => lesson.period === period.id)
+                    .map((lesson) => (
+                      <Reveal key={lesson.title} className="h-full">
+                        <LessonCard lesson={lesson} />
+                      </Reveal>
+                    ))}
+                </div>
+                <h3 className={`mt-16 ${subheading}`}>Outputs &amp; reflections</h3>
+                <div className="mt-6 space-y-4">
+                  {works.map((work, i) =>
+                    work.period === period.id ? (
+                      <Reveal key={work.id}>
+                        <WorkCard work={work} index={i} reflection={reflections[work.id]} />
+                      </Reveal>
+                    ) : null,
+                  )}
+                </div>
+              </div>
+            </Section>
+          ))}
+
+          <Section
+            id="progress"
+            title={label("progress")}
+            eyebrow={String(periods.length + 1).padStart(2, "0")}
+            tone="green"
+          >
+            <ProgressCompare rows={progress} />
+            <Reveal>
+              <blockquote className="mt-16 border-l-2 border-accent pl-6 font-syne text-xl leading-snug md:text-3xl">
+                {closing}
+              </blockquote>
+            </Reveal>
+          </Section>
+      </main>
+
+      <SiteFooter />
+    </>
+  );
+}

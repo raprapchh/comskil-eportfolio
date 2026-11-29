@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Tones: every section picks one with data-tone. Components only use background / foreground / accent,
+   so the same component reads right on any tone. Contrast checked in .superpowers/sdd/2026-11-30-colors/contrast.py
+   (all AA, muted text never below foreground/70). Green = De La Salle. */
+[data-tone="paper"] {
+  --background: #f4f0e6;
+  --foreground: #14201a;
+  --accent: #0a6b3c;
+  --surface: #ffffff;
+  color-scheme: light;
+}
+
+:root,
+[data-tone="green"] {
+  --background: #08522f;
+  --foreground: #f7f3ea;
+  --accent: #ffd75e;
+  --surface: #06462a;
+  color-scheme: dark;
+}
+
+[data-tone] {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --font-sans: var(--ff-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-syne: var(--ff-syne), ui-sans-serif, sans-serif;
+  --font-space: var(--ff-space), ui-sans-serif, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reveal animations must never hide content: reduced motion and print get it as is */
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
