@@ -241,21 +241,21 @@ export const works: Work[] = [
 
 // Key = work id. Works without an entry have no reflection yet.
 export const reflections: Record<string, string> = {
-  a1: "This was my first video in English in front of a camera, and I was not confident. I talked too fast and I sometimes looked away from the lens. Later, in A3, I listed what to fix: stand up, look at the camera until the end, use my hands and pause before the key message. This task showed me that in business, people buy the person before the product (Ethos).",
-  a2: 'I analyzed a real chat with a colleague about a CRM dashboard. I saw that some of my messages were too short and missed context, so the other person had to ask again (Completeness, Quantity). I now add the "what, when and why" before I send a work message. It saves time for everyone on the team.',
-  a3: "I watched my own video and judged it with the three V's. It was uncomfortable, but it was the most useful exercise of the term. I made concrete promises for my next videos and I used them in the group video for Quiz 1. I learned that my voice and body must say the same thing as my words.",
+  a1: "Talking in front of the camera was not really difficult for me. The hard part was the editing, because I had never edited a video in my life. I learned to do it with CapCut for this task.",
+  a2: "I analyzed a real chat with a colleague about a CRM dashboard. I saw that our messages were sometimes not very explicit. I am not at my internship anymore, so I could not change it there, but I will keep it in mind for my next job.",
+  a3: "I watched my self introduction video again and judged it with the three V's. I saw that I gave maybe too many details. Next time, I want to keep my message shorter and clearer.",
   "quiz1-part1":
     "I made Table 1 about Apple's net sales by category from 2023 to 2025, using Apple's 2025 annual report. The challenge was to go further than describing the trends. In my commentary, I added a prediction, an implication and a recommendation based on the Ansoff Growth Matrix. I learned that data only helps a business when it leads to a decision.",
   "quiz1-part2":
-    "I made Table 2 about customer ratings of BLK Cosmetics on Shopee and Lazada and explained it on video. The hardest part was APA format: bold number, italic title, Title Case and alignment. I learned that a good table answers one question fast, and the commentary must say what the numbers mean, not repeat them.",
+    "I made Table 2 about customer ratings of BLK Cosmetics on Shopee and Lazada and explained it on video. I had to speak clearly and explicitly, and respect the APA rules.",
   "first-peer-evaluation":
-    "Scoring another group made me look at presentations like a teacher. I noticed that the best speaker was not the one with the most content, but the one with clear structure and good eye contact. I also learned a small but real lesson: submit a PDF, not a Word file, so the teacher sees it correctly.",
+    "I watched and scored the video of Group 4. They already looked comfortable in front of the camera, more than me. It showed me what I need to work on for my next videos.",
   "cover-letter":
-    "I wrote a cover letter for a real Full Stack Engineer job. My first idea was to list all my skills, but the lesson told me to connect each skill to what the company needs. I kept it to one page, about 240 words, and I proved my claims with my internship and projects. This is the document I will actually use for my next job search.",
+    "I wrote a cover letter and a resume for a real Full Stack Engineer job. It was not really hard for me. The main thing was to learn how to sell myself.",
   "panaderia-delight":
-    "I was in charge of the Visual and Brand Communication section. I made eight materials, and for each one I explained why it works with Kawasaki, Van Edwards and TED. The biggest challenge was staying consistent with my group: prices, product names and even the font had to match their parts. It taught me that in a real business, the brand is not one nice design, it is the same message everywhere.",
+    "I was in charge of the Visual and Brand Communication section. Doing the branding was new for me, because I had never done it before. It was not easy at the start, but once I found the idea, it was okay.",
   "second-peer-evaluation":
-    "I reflected on how our group communicated in our chat. I saw my own mistake: I sometimes answered only half of a message or only reacted with a like. My teacher also asked why I only wrote about two groupmates, so I learned to read the instructions for the whole group, not only the table. Next time I will reply fully and confirm decisions in words.",
+    "I reflected on how our group communicated during the project. I learned that I need to be clearer, even on small tasks.",
 };
 
 export const progress: ProgressRow[] = [
