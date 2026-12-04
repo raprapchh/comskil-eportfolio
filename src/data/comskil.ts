@@ -1,4 +1,3 @@
-// All portfolio text lives here. Source: comskil-eportfolio-content.md (copied as is, TODO lines left out).
 // To rewrite a text, edit it here only: the layout reads everything from this file.
 
 export type PeriodId = "weeks-1-4" | "weeks-5-8" | "weeks-9-11";
@@ -41,7 +40,7 @@ export type Work = {
 export type ProgressRow = { area: string; before: string; after: string; beforeWork?: string; afterWork?: string };
 
 export const about =
-  "Hi, I'm Raph. I'm a French Filipino exchange student from Epitech Paris, studying at DLSU Manila for my fourth year. I'm a full stack developer, and I also work as lead developer for a retirement consulting firm in Paris. COMSKIL taught me that good work is not enough. You also need to explain it clearly, to the right people, in the right way. This portfolio shows my journey this term.";
+  "Hi, I'm Raph. I'm a French Filipino exchange student from Epitech Paris, studying at DLSU Manila for my fourth year. I'm a full stack developer, and I also worked as lead developer for a retirement consulting firm in Paris. COMSKIL taught me that good work is not enough. You also need to explain it clearly, to the right people, in the right way. This portfolio shows my journey this term.";
 
 export const lessons: Lesson[] = [
   {
@@ -52,7 +51,7 @@ export const lessons: Lesson[] = [
       "Clarity means one possible meaning. Conciseness means fewer words. They are not the same thing.",
       "A spell checker does not catch wrong words, so always proofread.",
     ],
-    business: "when I write to a client or to my CEO, a short and complete message saves a meeting.",
+    business: "In a work message, a short and complete message can save a meeting.",
   },
   {
     weeks: "Week 1 to 2",
@@ -61,7 +60,7 @@ export const lessons: Lesson[] = [
       "Quantity (say enough, not too much), Quality (say only what is true), Relevance (stay on topic), Manner (be clear and in order).",
       'Breaking a maxim on purpose ("flouting") sends a hidden message.',
     ],
-    business: "I used the maxims to analyze a real work chat with a colleague (A2).",
+    business: "I used the maxims to check my real work messages with a colleague (A2).",
   },
   {
     weeks: "Week 3 to 4",
@@ -71,7 +70,7 @@ export const lessons: Lesson[] = [
       '"Before you can convince an audience to accept anything you say, they have to accept you."',
       "Soft skills: speak simply, listen to understand (not to answer), know how others see you.",
     ],
-    business: "a pitch needs all three: who I am, why it matters to you, and the proof.",
+    business: "In a pitch or a job interview, I need to show who I am, why it matters and the proof.",
   },
   {
     weeks: "Week 4",
@@ -80,7 +79,7 @@ export const lessons: Lesson[] = [
       "Body language can support or contradict words.",
       "Hands visible, open posture and eye contact build trust.",
     ],
-    business: "in a client call, my camera, posture and voice are part of the message.",
+    business: "In an online meeting, my posture, my face and my hands are also part of the message.",
   },
   {
     weeks: "Week 5",
@@ -90,7 +89,7 @@ export const lessons: Lesson[] = [
       "Verbal: clarity, structure, relevance, language. Vocal: tone, pitch, volume, pace, pauses. Visual: eye contact, facial expressions, gestures, posture, appearance.",
       '"The audience receives the whole performance, not the words alone."',
     ],
-    business: "before a demo, I check that my voice and my body say the same thing as my slides.",
+    business: "Before a demo, I check that my voice and my body say the same thing as my slides.",
   },
   {
     weeks: "Week 5 to 6",
@@ -100,7 +99,7 @@ export const lessons: Lesson[] = [
       'APA: everything that is not a table is a figure. Bold number, italic title in Title Case, all left aligned, "Note." under it.',
       "A data commentary explains what the data means, it does not just repeat the numbers.",
     ],
-    business: "I build CRM dashboards at work, so I now think about how a manager will read them.",
+    business: "At my internship I built CRM dashboards, so I know a good chart must be easy to read for a manager.",
   },
   {
     weeks: "Week 7 to 9",
@@ -110,7 +109,7 @@ export const lessons: Lesson[] = [
       'Never "To whom it may concern". Prove every claim with a result.',
       "Ethos (education, internship), Pathos (passion), Logos (projects, experience).",
     ],
-    business: "I used this to apply to a real Full Stack Engineer job posting.",
+    business: "I used it to apply to a real Full Stack Engineer job.",
   },
   {
     weeks: "Week 10 to 11",
@@ -120,7 +119,7 @@ export const lessons: Lesson[] = [
       "Van Edwards: nonverbal credibility, warmth first, then competence.",
       "TED/TEDx: practical messages people can act on.",
     ],
-    business: "I used Kawasaki and Van Edwards to justify every design in Panaderia Delight.",
+    business: "I used Kawasaki and Van Edwards to explain every design in Panaderia Delight.",
   },
 ];
 
@@ -143,6 +142,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-09-24",
     contribution: "Whole task",
+    grade: "Not yet graded",
     media: [{ kind: "file", href: "/assets/a2-communication-analysis.pdf", label: "PDF" }],
   },
   {
@@ -178,6 +178,7 @@ export const works: Work[] = [
     date: "2026-10-22",
     contribution:
       'Table 2 "Customer Ratings of BLK Cosmetics on Shopee and Lazada" and my video part',
+    grade: "Not yet graded",
     media: [
       { kind: "youtube", id: "y2uFjHFs68A" },
       { kind: "file", href: "/assets/quiz1-part2-blk-deck.pdf", label: "Group deck (PDF)" },
@@ -261,28 +262,28 @@ export const reflections: Record<string, string> = {
 export const progress: ProgressRow[] = [
   {
     area: "Speaking",
-    before: "Fast, looking away, little hand use (A1)",
-    after: "Slower, looking at the camera, pauses before key points (Quiz 1 video)",
+    before: "Too many details in my self introduction (A1)",
+    after: "Shorter, clear and explicit in my Quiz 1 video",
     beforeWork: "a1",
     afterWork: "quiz1-part2",
   },
   {
     area: "Writing",
-    before: "Short work messages without context (A2)",
-    after: "Complete, one page cover letter with proof (Mock Cover Letter)",
+    before: "Work messages not always explicit (A2)",
+    after: "One page cover letter where I learned to sell myself",
     beforeWork: "a2",
     afterWork: "cover-letter",
   },
   {
     area: "Visual",
-    before: "Text heavy slides",
-    after: '"Less text, more evidence" brand materials (Quiz 2)',
+    before: "I had never done branding before",
+    after: "Full brand materials for Panaderia Delight (Quiz 2)",
     afterWork: "panaderia-delight",
   },
 ];
 
 export const closing =
-  "COMSKIL changed how I see my job. As a developer I thought the code speaks for itself. Now I know that a clear email, a confident voice and one good chart can decide if a project is accepted. I will keep using the 8 C's and the three V's in my internship, in my last year at Epitech and in my career.";
+  "Thank you to Sir Rillo and Ms. Bensal for this term. Thank you also for your kindness to me, an exchange student far from home.";
 
 
 export const contact = {
@@ -290,7 +291,6 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/raphael-chanliongco",
 };
 
-// Thank-you page. DRAFT: written from your notes, rewrite it in your own words.
 export const thankYou = {
   intro:
     "I came from Paris to De La Salle University in Manila as an exchange student. This term, two teachers helped me speak and write better in English.",
@@ -327,4 +327,4 @@ export const closingVideo: { id: string; title: string } | null = null;
 
 // Required by the syllabus, shown in the footer of every page.
 export const aiDeclaration =
-  "I used Claude (Anthropic) to build the website, and check my grammar if I didn't do any mistakes in my own words. All the works here are mine, from this term.";
+  "I used Claude (Anthropic) to help me build this website, write some short texts from my ideas, and check my grammar. All the works here are mine, from this term. My face and voice in the videos are real, not changed by AI.";
