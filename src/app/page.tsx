@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav, sections } from "@/components/SiteNav";
+import { WordReveal } from "@/components/WordReveal";
 import { YouTube } from "@/components/YouTube";
 import {
   about,
@@ -32,13 +33,15 @@ export default function Home() {
         <section id="hero" data-tone="green" aria-labelledby="hero-title" className="scroll-mt-14">
           <div className="mx-auto max-w-5xl px-6 pt-12 pb-24 md:pt-20">
             <div className="flex flex-col gap-10 lg:flex-row-reverse lg:items-end lg:justify-between">
-              <Image
-                src={portrait}
-                alt="Portrait of Raphael Antoine Chanliongco"
-                preload
-                sizes="(min-width: 1024px) 18rem, 10rem"
-                className="w-40 shrink-0 rounded-sm lg:w-72"
-              />
+              <Reveal className="shrink-0">
+                <Image
+                  src={portrait}
+                  alt="Portrait of Raphael Antoine Chanliongco"
+                  preload
+                  sizes="(min-width: 1024px) 18rem, 10rem"
+                  className="w-40 shrink-0 rounded-sm lg:w-72"
+                />
+              </Reveal>
               <div>
                 <p className="font-space text-xs uppercase tracking-widest text-accent">
                   COMSKIL E-Portfolio, AY 2026-2027 Term 1
@@ -47,7 +50,7 @@ export default function Home() {
                   id="hero-title"
                   className="mt-4 font-syne text-4xl font-bold tracking-tighter sm:text-6xl lg:text-7xl"
                 >
-                  Raphael Antoine Chanliongco
+                  <WordReveal text="Raphael Antoine Chanliongco" delay={0.15} />
                 </h1>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Work } from "@/data/comskil";
 import { coverOf } from "@/lib/assets";
 import { formatDate } from "@/lib/site";
@@ -61,7 +62,10 @@ export function ProjectCard({ work, index }: { work: Work; index: number }) {
         <WorkMeta work={work} index={index} />
         <h4 className="mt-3 font-syne text-lg font-bold leading-snug">
           <Link href={`/works/${work.id}`} className="after:absolute after:inset-0">
-            {work.title}
+            {/* Same name as the project page title: the browser morphs one into the other on navigation */}
+            <ViewTransition name={`work-title-${work.id}`}>
+              <span className="inline-block">{work.title}</span>
+            </ViewTransition>
           </Link>
         </h4>
         <span aria-hidden className="mt-auto pt-5 font-space text-xs uppercase tracking-widest text-accent">

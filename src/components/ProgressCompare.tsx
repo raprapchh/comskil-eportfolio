@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { works, type ProgressRow } from "@/data/comskil";
+import { Reveal } from "./Reveal";
 
 // Link a before/after claim to the work that proves it (rubric criterion 4: credibility).
 function Evidence({ id }: { id?: string }) {
@@ -26,21 +27,24 @@ export function ProgressCompare({ rows }: { rows: ProgressRow[] }) {
           className="grid gap-4 py-6 md:grid-cols-[8rem_1fr_auto_1fr] md:items-baseline md:gap-8"
         >
           <h3 className="font-syne text-lg font-bold">{row.area}</h3>
-          <div className="text-sm leading-relaxed text-foreground/70">
+          {/* Read in order: before, then the arrow, then after */}
+          <Reveal className="text-sm leading-relaxed text-foreground/70">
             <span className="block font-space text-xs uppercase tracking-widest text-foreground/70">
               Before (September)
             </span>
             {row.before}
             <Evidence id={row.beforeWork} />
-          </div>
-          <span aria-hidden className="hidden text-accent md:block">
-            →
-          </span>
-          <div className="text-sm leading-relaxed">
+          </Reveal>
+          <Reveal delay={0.2} className="hidden md:block">
+            <span aria-hidden className="text-accent">
+              →
+            </span>
+          </Reveal>
+          <Reveal delay={0.4} className="text-sm leading-relaxed">
             <span className="block font-space text-xs uppercase tracking-widest text-accent">After (December)</span>
             {row.after}
             <Evidence id={row.afterWork} />
-          </div>
+          </Reveal>
         </div>
       ))}
     </div>

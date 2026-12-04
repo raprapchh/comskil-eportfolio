@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { WorkMeta, workNumber } from "@/components/ProjectCard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -44,7 +45,11 @@ export default async function WorkPage({ params }: PageProps<"/works/[id]">) {
               {period.label}
             </a>
             <p className={`mt-10 ${label}`}>Output {workNumber(index)}</p>
-            <h1 className="mt-3 max-w-4xl font-syne text-3xl font-bold tracking-tight sm:text-5xl">{work.title}</h1>
+            <h1 className="mt-3 max-w-4xl font-syne text-3xl font-bold tracking-tight sm:text-5xl">
+              <ViewTransition name={`work-title-${work.id}`}>
+                <span className="inline-block">{work.title}</span>
+              </ViewTransition>
+            </h1>
             <div className="mt-6">
               <WorkMeta work={work} index={index} />
             </div>

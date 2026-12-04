@@ -1,6 +1,7 @@
 import { periods } from "@/data/comskil";
 import { withBase } from "@/lib/site";
 import { MobileMenu, type NavLink } from "./MobileMenu";
+import { ScrollProgress } from "./ScrollProgress";
 
 export const sections: { id: string; label: string }[] = [
   { id: "hero", label: "About" },
@@ -47,6 +48,7 @@ export function SiteNav({ page = "home" }: { page?: "home" | "work" | "thank-you
         </nav>
         <MobileMenu links={links} />
       </div>
+      <ScrollProgress />
     </header>
   );
 }
