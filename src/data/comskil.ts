@@ -242,21 +242,21 @@ export const works: Work[] = [
 
 // Key = work id. Works without an entry have no reflection yet.
 export const reflections: Record<string, string> = {
-  a1: "Talking in front of the camera was not really difficult for me. The hard part was the editing, because I had never edited a video in my life. I learned to do it with CapCut for this task.",
+  a1: "Talking in front of the camera was not really difficult for me. The hard part was the editing, because I had never edited a video in my life. I learned to do it with CapCut for this task. If one day I start my own business, these video and editing skills will help me sell my project.",
   a2: "I analyzed a real chat with a colleague about a CRM dashboard. I saw that our messages were sometimes not very explicit. I am not at my internship anymore, so I could not change it there, but I will keep it in mind for my next job.",
-  a3: "I watched my self introduction video again and judged it with the three V's. I saw that I gave maybe too many details. Next time, I want to keep my message shorter and clearer.",
+  a3: "I watched my self introduction video again and judged it with the three V's. I saw that I gave maybe too many details. Next time, I want to keep my message shorter and clearer. With a client, I need to be careful not to give too many technical details that only I understand, or I need to explain them well.",
   "quiz1-part1":
     "I made Table 1 about Apple's net sales by category from 2023 to 2025, using Apple's 2025 annual report. The challenge was to go further than describing the trends. In my commentary, I added a prediction, an implication and a recommendation based on the Ansoff Growth Matrix. I learned that data only helps a business when it leads to a decision.",
   "quiz1-part2":
-    "I made Table 2 about customer ratings of BLK Cosmetics on Shopee and Lazada and explained it on video. I had to speak clearly and explicitly, and respect the APA rules.",
+    "I made Table 2 about customer ratings of BLK Cosmetics on Shopee and Lazada and explained it on video. I had to speak clearly and explicitly, and respect the APA rules. In my internship, we built a CRM that showed clients key numbers about their retirement, so the data had to be clear to help them understand their situation and trust us.",
   "first-peer-evaluation":
-    "I watched and scored the video of Group 4. They already looked comfortable in front of the camera, more than me. It showed me what I need to work on for my next videos.",
+    "I watched and scored the video of Group 4. They already looked comfortable in front of the camera, more than me. It showed me what I need to work on for my next videos. Being comfortable in front of people means I can sell better to an audience.",
   "cover-letter":
     "I wrote a cover letter and a resume for a real Full Stack Engineer job. It was not really hard for me. The main thing was to learn how to sell myself.",
   "panaderia-delight":
     "I was in charge of the Visual and Brand Communication section. Doing the branding was new for me, because I had never done it before. It was not easy at the start, but once I found the idea, it was okay.",
   "second-peer-evaluation":
-    "I reflected on how our group communicated during the project. I learned that I need to be clearer, even on small tasks.",
+    "I reflected on how our group communicated during the project. I learned that I need to be clearer, even on small tasks. In a dev team, being clear helps everyone understand, so the work is smoother and we move faster.",
 };
 
 export const progress: ProgressRow[] = [
