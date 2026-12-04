@@ -2,20 +2,20 @@ import Image from "next/image";
 import portrait from "@/assets/raphael-portrait.jpg";
 import { LessonCard } from "@/components/LessonCard";
 import { ProgressCompare } from "@/components/ProgressCompare";
+import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav, sections } from "@/components/SiteNav";
-import { WorkCard } from "@/components/WorkCard";
 import {
   about,
   closing,
   lessons,
   periods,
   progress,
-  reflections,
   works,
 } from "@/data/comskil";
+import { withBase } from "@/lib/site";
 
 const label = (id: string) => sections.find((s) => s.id === id)!.label;
 const subheading = "font-space text-xs uppercase tracking-widest text-foreground/70";
@@ -73,11 +73,11 @@ export default function Home() {
                     ))}
                 </div>
                 <h3 className={`mt-16 ${subheading}`}>Outputs &amp; reflections</h3>
-                <div className="mt-6 space-y-4">
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {works.map((work, i) =>
                     work.period === period.id ? (
-                      <Reveal key={work.id}>
-                        <WorkCard work={work} index={i} reflection={reflections[work.id]} />
+                      <Reveal key={work.id} className="h-full">
+                        <ProjectCard work={work} index={i} />
                       </Reveal>
                     ) : null,
                   )}
@@ -98,6 +98,12 @@ export default function Home() {
                 {closing}
               </blockquote>
             </Reveal>
+            <a
+              href={withBase("/thank-you/")}
+              className="mt-12 inline-block font-space text-xs uppercase tracking-widest text-accent underline decoration-accent underline-offset-8 hover:text-foreground"
+            >
+              One last page: thank you <span aria-hidden>→</span>
+            </a>
           </Section>
       </main>
 

@@ -146,7 +146,7 @@ export const works: Work[] = [
     title: "A2: Communication Analysis (8 C's and Grice)",
     type: "Individual",
     date: "2026-09-24",
-    contribution: "Whole task (colleague kept anonymous)",
+    contribution: "Whole task",
     media: [{ kind: "file", href: "/assets/a2-communication-analysis.pdf", label: "PDF" }],
   },
   {
@@ -176,7 +176,10 @@ export const works: Work[] = [
     date: "2026-10-22",
     contribution:
       'Table 2 "Customer Ratings of BLK Cosmetics on Shopee and Lazada" and my video part',
-    media: [{ kind: "youtube", id: "y2uFjHFs68A" }],
+    media: [
+      { kind: "youtube", id: "y2uFjHFs68A" },
+      { kind: "file", href: "/assets/quiz1-part2-blk-deck.pdf", label: "Group deck (PDF)" },
+    ],
   },
   {
     id: "first-peer-evaluation",
@@ -200,23 +203,18 @@ export const works: Work[] = [
     ],
   },
   {
-    id: "quiz2-part1",
-    period: "weeks-9-11",
-    title: "Quiz 2 Part 1",
-    type: "Individual",
-    contribution: "Whole task",
-    media: [],
-  },
-  {
     id: "panaderia-delight",
     period: "weeks-9-11",
-    title: "Quiz 2: Panaderia Delight business proposal",
+    title: "Quiz 2 Part 1: Panaderia Delight business proposal",
     type: "Group",
     group: "Group 3",
     date: "2026-11-27",
     contribution:
       "Section 1 Visual and Brand Communication (8 slides: brand identity, menu, social media pages, TikTok script, promo flyer, packaging, Suki Card, Trend Bake poster) + beautify with Andrei and Miguel",
-    media: [{ kind: "images", prefix: "panaderia-", alt: "Panaderia Delight proposal page" }],
+    media: [
+      { kind: "images", prefix: "panaderia-", alt: "Panaderia Delight, my Visual and Brand Communication section, page" },
+      { kind: "file", href: "/assets/panaderia-delight.pdf", label: "Full proposal (PDF)" },
+    ],
   },
   {
     id: "second-peer-evaluation",
@@ -234,6 +232,8 @@ export const reflections: Record<string, string> = {
   a1: "This was my first video in English in front of a camera, and I was not confident. I talked too fast and I sometimes looked away from the lens. Later, in A3, I listed what to fix: stand up, look at the camera until the end, use my hands and pause before the key message. This task showed me that in business, people buy the person before the product (Ethos).",
   a2: 'I analyzed a real chat with a colleague about a CRM dashboard. I saw that some of my messages were too short and missed context, so the other person had to ask again (Completeness, Quantity). I now add the "what, when and why" before I send a work message. It saves time for everyone on the team.',
   a3: "I watched my own video and judged it with the three V's. It was uncomfortable, but it was the most useful exercise of the term. I made concrete promises for my next videos and I used them in the group video for Quiz 1. I learned that my voice and body must say the same thing as my words.",
+  "quiz1-part1":
+    "I made Table 1 about Apple's net sales by category from 2023 to 2025, using Apple's 2025 annual report. The challenge was to go further than describing the trends. In my commentary, I added a prediction, an implication and a recommendation based on the Ansoff Growth Matrix. I learned that data only helps a business when it leads to a decision.",
   "quiz1-part2":
     "I made Table 2 about customer ratings of BLK Cosmetics on Shopee and Lazada and explained it on video. The hardest part was APA format: bold number, italic title, Title Case and alignment. I learned that a good table answers one question fast, and the commentary must say what the numbers mean, not repeat them.",
   "first-peer-evaluation":
@@ -250,7 +250,7 @@ export const progress: ProgressRow[] = [
   {
     area: "Speaking",
     before: "Fast, looking away, little hand use (A1)",
-    after: "Slower, looking at the camera, pauses before key points (Quiz 1 video, closing video)",
+    after: "Slower, looking at the camera, pauses before key points (Quiz 1 video)",
     beforeWork: "a1",
     afterWork: "quiz1-part2",
   },
@@ -277,3 +277,26 @@ export const contact = {
   email: "raphael_chanliongco@dlsu.edu.ph",
   linkedin: "https://www.linkedin.com/in/raphael-chanliongco",
 };
+
+// Thank-you page. DRAFT: written from your notes, rewrite it in your own words.
+export const thankYou = {
+  intro:
+    "I came from Paris to De La Salle University in Manila as an exchange student. This term, two teachers helped me speak and write better in English.",
+  teachers: [
+    {
+      name: "Sir Richard Rillo",
+      photo: "richard-rillo",
+      when: "Mondays, 2:30 to 4:00 pm, in person",
+      message:
+        "Thank you for every Monday class on campus. Learning face to face, in a new country, made a real difference for me.",
+    },
+    {
+      name: "Ms. Edwina Bensal",
+      photo: "edwina-bensal",
+      when: "Thursdays, 2:30 to 4:00 pm, online",
+      message:
+        "Thank you for your Thursday classes. I only met you online, and I really wish I could have met you in person. You were always so kind to me, an exchange student far from home.",
+    },
+  ],
+  closing: "Merci, and maraming salamat po!",
+} as const;

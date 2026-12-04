@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { works, type ProgressRow } from "@/data/comskil";
 
 // Link a before/after claim to the work that proves it (rubric criterion 4: credibility).
@@ -5,13 +6,13 @@ function Evidence({ id }: { id?: string }) {
   const work = works.find((w) => w.id === id);
   if (!work) return null;
   return (
-    <a
-      href={`#work-${work.id}`}
+    <Link
+      href={`/works/${work.id}`}
       aria-label={`See the work: ${work.title}`}
       className="mt-2 block font-space text-xs uppercase tracking-widest text-foreground/70 underline decoration-accent underline-offset-4 hover:text-accent"
     >
-      See the work <span aria-hidden>↑</span>
-    </a>
+      See the work <span aria-hidden>→</span>
+    </Link>
   );
 }
 
