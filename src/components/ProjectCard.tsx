@@ -24,6 +24,12 @@ export function WorkMeta({ work, index }: { work: Work; index: number }) {
           {formatDate(work.date)}
         </time>
       )}
+      {work.grade && (
+        <span data-grade className="rounded-sm bg-foreground px-2 py-0.5 font-space text-[0.625rem] uppercase tracking-widest text-background">
+          <span className="sr-only">Grade: </span>
+          {work.grade}
+        </span>
+      )}
     </div>
   );
 }

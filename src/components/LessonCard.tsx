@@ -20,7 +20,7 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
       {lesson.business && (
         <p className="mt-auto border-t border-foreground/10 pt-4 text-sm leading-relaxed">
           <span className="mr-2 font-space text-xs uppercase tracking-widest text-accent">In business</span>
-          {lesson.business}
+          {lesson.business.charAt(0).toUpperCase() + lesson.business.slice(1)}
         </p>
       )}
     </article>

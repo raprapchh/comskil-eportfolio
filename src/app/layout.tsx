@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Without JS the reveal animation never runs: show everything */}
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}[data-desktop-nav]{display:block!important}[data-menu]{display:none!important}"}</style>
         </noscript>
       </head>
       <body className="min-h-full bg-background text-foreground">{children}</body>

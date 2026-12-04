@@ -63,10 +63,20 @@ export default async function WorkPage({ params }: PageProps<"/works/[id]">) {
                 <p className="mt-3 leading-relaxed text-foreground/80">{work.contribution}</p>
                 {work.note && <p className="mt-3 text-sm text-foreground/70">{work.note}</p>}
               </div>
-              {reflection && (
-                <div data-reflection className="border-t border-foreground/10 pt-12 md:border-t-0 md:border-l md:pt-0 md:pl-12">
-                  <h2 className={label}>Reflection</h2>
-                  <p className="mt-3 text-lg leading-relaxed md:text-xl">{reflection}</p>
+              {(reflection || work.feedback) && (
+                <div className="space-y-10 border-t border-foreground/10 pt-12 md:border-t-0 md:border-l md:pt-0 md:pl-12">
+                  {reflection && (
+                    <div data-reflection>
+                      <h2 className={label}>Reflection</h2>
+                      <p className="mt-3 text-lg leading-relaxed md:text-xl">{reflection}</p>
+                    </div>
+                  )}
+                  {work.feedback && (
+                    <div data-feedback className="rounded-sm bg-surface p-6 ring-1 ring-foreground/10">
+                      <h2 className={label}>Feedback</h2>
+                      <p className="mt-3 leading-relaxed text-foreground/80">{work.feedback}</p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

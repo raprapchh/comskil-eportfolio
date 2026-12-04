@@ -1,5 +1,6 @@
 import { periods } from "@/data/comskil";
 import { withBase } from "@/lib/site";
+import { MobileMenu, type NavLink } from "./MobileMenu";
 
 export const sections: { id: string; label: string }[] = [
   { id: "hero", label: "About" },
@@ -10,6 +11,10 @@ export const sections: { id: string; label: string }[] = [
 // Away from the home page, the section links point back to it.
 export function SiteNav({ page = "home" }: { page?: "home" | "work" | "thank-you" }) {
   const home = page === "home" ? "" : withBase("/");
+  const links: NavLink[] = [
+    ...sections.map((s) => ({ href: `${home}#${s.id}`, label: s.label })),
+    { href: withBase("/thank-you/"), label: "Thank you", current: page === "thank-you", accent: true },
+  ];
   return (
     <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/90 backdrop-blur">
       <a
@@ -22,35 +27,25 @@ export function SiteNav({ page = "home" }: { page?: "home" | "work" | "thank-you
         <a href={`${home}#hero`} className="shrink-0 font-syne text-sm font-bold uppercase tracking-tighter">
           R. Chanliongco
         </a>
-        {/* On narrow screens the links scroll inside the nav, never the page; the right-edge fade hints there is more */}
-        <nav
-          aria-label="Sections"
-          className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] max-md:[mask-image:linear-gradient(to_right,black_calc(100%_-_3rem),transparent)]"
-        >
-          {/* ml-auto, not justify-end: justify-end pushes overflow off the left edge, where it can't be scrolled to.
-              max-md:pr-12 lets the last link scroll clear of the fade. */}
-          <ul className="ml-auto flex w-max gap-6 whitespace-nowrap max-md:pr-12">
-            {sections.map((s) => (
-              <li key={s.id}>
+        {/* md and up. Without JavaScript it is also the phone nav (see the noscript style in layout.tsx), scrolling sideways. */}
+        <nav data-desktop-nav aria-label="Sections" className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] max-md:hidden">
+          <ul className="ml-auto flex w-max gap-6 whitespace-nowrap">
+            {links.map((l) => (
+              <li key={l.href}>
                 <a
-                  href={`${home}#${s.id}`}
-                  className="font-space text-xs uppercase tracking-widest text-foreground/70 underline-offset-8 decoration-accent transition-colors hover:text-foreground hover:underline focus-visible:underline"
+                  href={l.href}
+                  aria-current={l.current ? "page" : undefined}
+                  className={`font-space text-xs uppercase tracking-widest underline-offset-8 decoration-accent transition-colors hover:underline focus-visible:underline aria-[current=page]:underline ${
+                    l.accent ? "text-accent" : "text-foreground/70 hover:text-foreground"
+                  }`}
                 >
-                  {s.label}
+                  {l.label}
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={withBase("/thank-you/")}
-                aria-current={page === "thank-you" ? "page" : undefined}
-                className="font-space text-xs uppercase tracking-widest text-accent underline-offset-8 decoration-accent transition-colors hover:underline focus-visible:underline aria-[current=page]:underline"
-              >
-                Thank you
-              </a>
-            </li>
           </ul>
         </nav>
+        <MobileMenu links={links} />
       </div>
     </header>
   );

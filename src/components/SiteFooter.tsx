@@ -1,4 +1,4 @@
-import { contact } from "@/data/comskil";
+import { aiDeclaration, contact } from "@/data/comskil";
 
 const linkClass =
   "inline-flex items-center gap-2 text-sm text-foreground/80 underline decoration-accent/0 underline-offset-4 transition-colors hover:text-foreground hover:decoration-accent";
@@ -47,6 +47,12 @@ export function SiteFooter() {
           </a>
         </li>
       </ul>
+      <div className="mt-10 max-w-3xl border-t border-foreground/10 pt-6">
+        <h2 id="ai-title" className="font-space text-xs uppercase tracking-widest text-foreground/70">
+          AI use declaration
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-foreground/80">{aiDeclaration}</p>
+      </div>
       </div>
     </footer>
   );

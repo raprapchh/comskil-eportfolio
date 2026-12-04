@@ -7,9 +7,13 @@ import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav, sections } from "@/components/SiteNav";
+import { YouTube } from "@/components/YouTube";
 import {
   about,
   closing,
+  closingVideo,
+  heroVideo,
+  lessonPeriod,
   lessons,
   periods,
   progress,
@@ -47,6 +51,11 @@ export default function Home() {
                 </h1>
               </div>
             </div>
+            {heroVideo && (
+              <div className="mt-16 max-w-3xl">
+                <YouTube id={heroVideo.id} title={heroVideo.title} />
+              </div>
+            )}
             <Reveal className="mt-16">
               <p className="max-w-3xl text-lg leading-relaxed text-foreground/80">{about}</p>
             </Reveal>
@@ -65,7 +74,7 @@ export default function Home() {
                 <h3 className={subheading}>Lesson highlights</h3>
                 <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {lessons
-                    .filter((lesson) => lesson.period === period.id)
+                    .filter((lesson) => lessonPeriod(lesson) === period.id)
                     .map((lesson) => (
                       <Reveal key={lesson.title} className="h-full">
                         <LessonCard lesson={lesson} />
@@ -98,6 +107,11 @@ export default function Home() {
                 {closing}
               </blockquote>
             </Reveal>
+            {closingVideo && (
+              <div className="mt-12 max-w-3xl">
+                <YouTube id={closingVideo.id} title={closingVideo.title} />
+              </div>
+            )}
             <a
               href={withBase("/thank-you/")}
               className="mt-12 inline-block font-space text-xs uppercase tracking-widest text-accent underline decoration-accent underline-offset-8 hover:text-foreground"

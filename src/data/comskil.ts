@@ -3,16 +3,16 @@
 
 export type PeriodId = "weeks-1-4" | "weeks-5-8" | "weeks-9-11";
 
-// The site is told as chapters, one per period. Each lesson and work says which chapter it belongs to.
-export const periods: { id: PeriodId; label: string }[] = [
-  { id: "weeks-1-4", label: "Weeks 1–4" },
-  { id: "weeks-5-8", label: "Weeks 5–8" },
-  { id: "weeks-9-11", label: "Weeks 9–11" },
+// The site is told as chapters, one per period. Each work says which chapter it belongs to;
+// a lesson's chapter comes from its weeks label (see lessonPeriod), so the two can never disagree.
+export const periods: { id: PeriodId; label: string; lastWeek: number }[] = [
+  { id: "weeks-1-4", label: "Weeks 1–4", lastWeek: 4 },
+  { id: "weeks-5-8", label: "Weeks 5–8", lastWeek: 8 },
+  { id: "weeks-9-11", label: "Weeks 9–11", lastWeek: 11 },
 ];
 
 export type Lesson = {
-  weeks: string;
-  period: PeriodId;
+  weeks: string; // "Week 7 to 9": the lesson goes in the chapter holding its last week
   title: string;
   ideas: string[];
   business?: string;
@@ -31,6 +31,8 @@ export type Work = {
   group?: string;
   date?: string; // ISO yyyy-mm-dd
   note?: string;
+  grade?: string; // e.g. "100/100", shown as a badge when set
+  feedback?: string; // what the teacher said and how I used it, shown under the reflection when set
   contribution: string;
   media: Media[];
 };
@@ -44,7 +46,6 @@ export const about =
 export const lessons: Lesson[] = [
   {
     weeks: "Week 1 to 2",
-    period: "weeks-1-4",
     title: "The 8 C's of Effective Communication",
     ideas: [
       "Clarity, Completeness, Conciseness, Concreteness, Consideration, Correctness, Courtesy, Coherence.",
@@ -55,7 +56,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 1 to 2",
-    period: "weeks-1-4",
     title: "Grice's Maxims and Business Emails",
     ideas: [
       "Quantity (say enough, not too much), Quality (say only what is true), Relevance (stay on topic), Manner (be clear and in order).",
@@ -65,7 +65,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 3 to 4",
-    period: "weeks-1-4",
     title: "Persuasion (Ethos, Pathos, Logos) and Soft Skills",
     ideas: [
       "Ethos = credibility, Pathos = emotional bond, Logos = facts that matter to this audience.",
@@ -76,7 +75,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 4",
-    period: "weeks-1-4",
     title: "Nonverbal Communication and the Rule of Three (Vanessa Van Edwards, Joe Navarro)",
     ideas: [
       "Body language can support or contradict words.",
@@ -86,7 +84,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 5",
-    period: "weeks-5-8",
     title: "The Three V's (Verbal, Vocal, Visual)",
     ideas: [
       "How we talk, how we sound, how we look.",
@@ -97,7 +94,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 5 to 6",
-    period: "weeks-5-8",
     title: "Non-Prose Forms (NPF) and Data Commentary",
     ideas: [
       'NPF = "information transfer" (Swales, 1994): tables, charts, diagrams, maps, infographics, dashboards, timelines, Gantt charts, matrices.',
@@ -108,7 +104,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 7 to 9",
-    period: "weeks-5-8",
     title: "Communication for Employment (Resume, Cover Letter, Interview)",
     ideas: [
       "A cover letter adds context to the resume, it does not repeat it. One page, about 250 words.",
@@ -119,7 +114,6 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 10 to 11",
-    period: "weeks-9-11",
     title: "Business Communicators (Simon Sinek, Guy Kawasaki, TED/TEDx)",
     ideas: [
       "Sinek: start with why. Kawasaki: clarity, value proposition, make meaning.",
@@ -300,3 +294,19 @@ export const thankYou = {
   ],
   closing: "Merci, and maraming salamat po!",
 } as const;
+
+// Chapter of a lesson, from the last number of its weeks label ("Week 7 to 9" -> 9 -> Weeks 9–11).
+export function lessonPeriod(lesson: Lesson): PeriodId {
+  const last = Number(lesson.weeks.match(/\d+/g)?.at(-1));
+  const period = periods.find((p) => last <= p.lastWeek);
+  if (!period) throw new Error(`No chapter for lesson weeks "${lesson.weeks}"`);
+  return period.id;
+}
+
+// Optional videos: null hides the slot. heroVideo shows above the About text, closingVideo in Progress.
+export const heroVideo: { id: string; title: string } | null = null;
+export const closingVideo: { id: string; title: string } | null = null;
+
+// Required by the syllabus, shown in the footer of every page.
+export const aiDeclaration =
+  "I used Claude (Anthropic) to organize the structure of this portfolio, to draft first versions of some texts that I then rewrote in my own words, and to check grammar. All works shown here are my own outputs from the term. My face and voice in the videos are not edited by AI.";
