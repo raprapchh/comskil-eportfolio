@@ -17,7 +17,13 @@ export function listImages(prefix: string): string[] {
     .map((f) => `/assets/${f}`);
 }
 
-// Card thumbnail: first gallery image, else the video still, else the first PDF page rendered to /assets/covers/<id>.jpg.
+// First page of a PDF, rendered to /assets/covers/<pdf name>.jpg (pdftoppm), or null if not rendered.
+export function pdfCover(href: string): string | null {
+  const cover = `/assets/covers/${path.basename(href, path.extname(href))}.jpg`;
+  return assetExists(cover) ? withBase(cover) : null;
+}
+
+// Card thumbnail: the first media that has a picture (gallery image, video still or PDF first page).
 export function coverOf(work: Work): string | null {
   for (const m of work.media) {
     if (m.kind === "images") {
@@ -25,7 +31,7 @@ export function coverOf(work: Work): string | null {
       if (first) return withBase(first);
     }
     if (m.kind === "youtube") return `https://i.ytimg.com/vi/${m.id}/hqdefault.jpg`;
+    if (m.kind === "file" && pdfCover(m.href)) return pdfCover(m.href);
   }
-  const own = `/assets/covers/${work.id}.jpg`;
-  return assetExists(own) ? withBase(own) : null;
+  return null;
 }

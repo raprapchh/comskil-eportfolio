@@ -75,7 +75,7 @@ export default function Home() {
             >
               <div data-period={period.id}>
                 <h3 className={subheading}>Lesson highlights</h3>
-                <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
                   {lessons
                     .filter((lesson) => lessonPeriod(lesson) === period.id)
                     .map((lesson) => (

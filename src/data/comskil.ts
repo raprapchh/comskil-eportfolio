@@ -1,13 +1,13 @@
 // To rewrite a text, edit it here only: the layout reads everything from this file.
 
-export type PeriodId = "weeks-1-4" | "weeks-5-8" | "weeks-9-11";
+export type PeriodId = "weeks-1-4" | "weeks-5-8" | "weeks-9-12";
 
 // The site is told as chapters, one per period. Each work says which chapter it belongs to;
 // a lesson's chapter comes from its weeks label (see lessonPeriod), so the two can never disagree.
 export const periods: { id: PeriodId; label: string; lastWeek: number }[] = [
   { id: "weeks-1-4", label: "Weeks 1–4", lastWeek: 4 },
   { id: "weeks-5-8", label: "Weeks 5–8", lastWeek: 8 },
-  { id: "weeks-9-11", label: "Weeks 9–11", lastWeek: 11 },
+  { id: "weeks-9-12", label: "Weeks 9–12", lastWeek: 12 },
 ];
 
 export type Lesson = {
@@ -160,7 +160,7 @@ export const works: Work[] = [
   {
     id: "quiz1-part1",
     period: "weeks-5-8",
-    title: "Quiz 1 Part 1: NPF (in class)",
+    title: "Quiz 1 Part 1: NPF and Data Commentary (Apple)",
     type: "Individual",
     date: "2026-10-08",
     contribution: "Whole task",
@@ -196,7 +196,7 @@ export const works: Work[] = [
   },
   {
     id: "cover-letter",
-    period: "weeks-9-11",
+    period: "weeks-9-12",
     title: "Mock Cover Letter and Resume (Red Core IT Solutions)",
     type: "Individual",
     date: "2026-11-05",
@@ -211,7 +211,7 @@ export const works: Work[] = [
   },
   {
     id: "panaderia-delight",
-    period: "weeks-9-11",
+    period: "weeks-9-12",
     title: "Quiz 2 Part 1: Panaderia Delight business proposal",
     type: "Group",
     group: "Group 3",
@@ -228,7 +228,7 @@ export const works: Work[] = [
   },
   {
     id: "second-peer-evaluation",
-    period: "weeks-9-11",
+    period: "weeks-9-12",
     title: "Second Peer Evaluation (Quiz 2 Part 2)",
     type: "Individual",
     date: "2026-11-26",
@@ -313,7 +313,7 @@ export const thankYou = {
   closing: "Merci, and maraming salamat po!",
 } as const;
 
-// Chapter of a lesson, from the last number of its weeks label ("Week 7 to 9" -> 9 -> Weeks 9–11).
+// Chapter of a lesson, from the last number of its weeks label ("Week 7 to 9" -> 9 -> Weeks 9–12).
 export function lessonPeriod(lesson: Lesson): PeriodId {
   const last = Number(lesson.weeks.match(/\d+/g)?.at(-1));
   const period = periods.find((p) => last <= p.lastWeek);

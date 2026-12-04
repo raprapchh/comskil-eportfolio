@@ -30,7 +30,7 @@ export function ProgressCompare({ rows }: { rows: ProgressRow[] }) {
           {/* Read in order: before, then the arrow, then after */}
           <Reveal className="text-sm leading-relaxed text-foreground/70">
             <span className="block font-space text-xs uppercase tracking-widest text-foreground/70">
-              Before (September)
+              Before
             </span>
             {row.before}
             <Evidence id={row.beforeWork} />
@@ -41,7 +41,7 @@ export function ProgressCompare({ rows }: { rows: ProgressRow[] }) {
             </span>
           </Reveal>
           <Reveal delay={0.4} className="text-sm leading-relaxed">
-            <span className="block font-space text-xs uppercase tracking-widest text-accent">After (December)</span>
+            <span className="block font-space text-xs uppercase tracking-widest text-accent">After</span>
             {row.after}
             <Evidence id={row.afterWork} />
           </Reveal>

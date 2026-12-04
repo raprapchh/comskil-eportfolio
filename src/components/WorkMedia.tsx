@@ -1,17 +1,41 @@
 import Image from "next/image";
 import type { Media, Work } from "@/data/comskil";
-import { assetExists, listImages } from "@/lib/assets";
+import { assetExists, listImages, pdfCover } from "@/lib/assets";
 import { withBase } from "@/lib/site";
 import { YouTube } from "./YouTube";
 
-const linkClass =
-  "font-space text-xs uppercase tracking-widest text-foreground underline decoration-accent underline-offset-4 hover:text-accent";
-
-// aria-label names the work: several "PDF" links on one page must stay distinguishable for screen readers.
-function OpenLink({ href, label, title }: { href: string; label: string; title: string }) {
+// PDFs open in the browser's own viewer: embedded viewers leave empty boxes on phones and Safari.
+// aria-label names the work: several "PDF" cards on one page must stay distinguishable for screen readers.
+function PdfCard({ href, label, title }: { href: string; label: string; title: string }) {
+  const cover = pdfCover(href);
   return (
-    <a href={withBase(href)} target="_blank" rel="noreferrer" aria-label={`${label}: ${title} (opens in a new tab)`} className={linkClass}>
-      {label} <span aria-hidden>↗</span>
+    <a
+      href={withBase(href)}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Open ${label}: ${title} (opens in a new tab)`}
+      data-pdf-card
+      className="group flex max-w-md items-center gap-6 rounded-sm bg-surface p-4 ring-1 ring-foreground/10 transition hover:ring-accent"
+    >
+      {cover ? (
+        <Image
+          src={cover}
+          alt=""
+          width={160}
+          height={207}
+          className="aspect-[210/297] w-24 shrink-0 rounded-sm border border-foreground/10 object-cover object-top sm:w-32"
+        />
+      ) : (
+        <span aria-hidden className="flex aspect-[210/297] w-24 shrink-0 items-center justify-center rounded-sm border border-foreground/10 font-space text-xs text-foreground/70 sm:w-32">
+          PDF
+        </span>
+      )}
+      <span>
+        <span className="block font-space text-xs uppercase tracking-widest text-foreground/70">{label}</span>
+        <span className="mt-4 inline-block rounded-sm bg-accent px-4 py-2 font-space text-xs uppercase tracking-widest text-background transition group-hover:-translate-y-0.5">
+          Open PDF <span aria-hidden>↗</span>
+        </span>
+      </span>
     </a>
   );
 }
@@ -20,18 +44,7 @@ function MediaBlock({ media, title }: { media: Media; title: string }) {
   if (media.kind === "youtube") return <YouTube id={media.id} title={title} />;
   if (media.kind === "file") {
     if (!assetExists(media.href)) return <p className="text-sm text-foreground/70">{media.label}: File coming soon</p>;
-    return (
-      <div>
-        <OpenLink href={media.href} label={media.label} title={title} />
-        {/* Phones do not render PDFs inside a page: they get the link above, larger screens read it here. */}
-        <iframe
-          src={withBase(media.href)}
-          title={`${media.label}: ${title}`}
-          loading="lazy"
-          className="mt-4 hidden h-[85vh] w-full rounded-sm border border-foreground/10 bg-white md:block"
-        />
-      </div>
-    );
+    return <PdfCard href={media.href} label={media.label} title={title} />;
   }
   const images = listImages(media.prefix);
   if (images.length === 0) return <p className="text-sm text-foreground/70">Images: File coming soon</p>;
@@ -57,9 +70,12 @@ function MediaBlock({ media, title }: { media: Media; title: string }) {
 export function WorkMedia({ work }: { work: Work }) {
   if (work.media.length === 0) return null;
   return (
-    <div className="space-y-12">
+    // PDF cards sit two by two; videos and galleries take the full width.
+    <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
       {work.media.map((m, i) => (
-        <MediaBlock key={i} media={m} title={work.title} />
+        <div key={i} className={m.kind === "file" ? undefined : "sm:col-span-2"}>
+          <MediaBlock media={m} title={work.title} />
+        </div>
       ))}
     </div>
   );
