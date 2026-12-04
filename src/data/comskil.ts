@@ -153,6 +153,8 @@ export const works: Work[] = [
     date: "2026-09-28",
     contribution: "Whole task",
     grade: "45/45",
+    feedback:
+      "Ms. Bensal said my realizations and promises were brilliant, and she hoped I would keep them in the next video tasks. I tried to keep them in my next videos: look at the camera, use my hands and pause before the key message.",
     media: [{ kind: "file", href: "/assets/a3-nonverbal-verbal-cues.pdf", label: "PDF" }],
   },
   {
@@ -163,6 +165,8 @@ export const works: Work[] = [
     date: "2026-10-08",
     contribution: "Whole task",
     grade: "60/60",
+    feedback:
+      "Ms. Bensal gave me a perfect score, but she reminded me to always keep consistency and coherence, especially in the discussion part. Now I check that each idea follows the one before it.",
     media: [{ kind: "file", href: "/assets/quiz1-part1-npf.pdf", label: "PDF" }],
   },
   {
@@ -197,6 +201,8 @@ export const works: Work[] = [
     date: "2026-11-05",
     contribution: "Whole task",
     grade: "90/100",
+    feedback:
+      "Ms. Bensal told me to say my intention to apply in the first sentences, and to explain what EOR Consultants is before my personal claims. Next time, I will start with the job I want and give background on the company first.",
     media: [
       { kind: "file", href: "/assets/mock-cover-letter.pdf", label: "Cover letter (PDF)" },
       { kind: "file", href: "/assets/mock-resume.pdf", label: "Resume (PDF)" },
@@ -212,6 +218,8 @@ export const works: Work[] = [
     contribution:
       "Section 1 Visual and Brand Communication (8 slides: brand identity, menu, social media pages, TikTok script, promo flyer, packaging, Suki Card, Trend Bake poster) + beautify with Andrei and Miguel",
     grade: "98/100",
+    feedback:
+      "Ms. Bensal liked our tagline, our menu that shows how much customers can save, and the Suki Card and Trend Bake ideas, which were in my section. She said our packaging options were still limited. Next time, I will design more packaging options.",
     media: [
       { kind: "images", prefix: "panaderia-", alt: "Panaderia Delight, my Visual and Brand Communication section, page" },
       { kind: "file", href: "/assets/panaderia-delight.pdf", label: "Full proposal (PDF)" },
@@ -225,6 +233,8 @@ export const works: Work[] = [
     date: "2026-11-26",
     contribution: "Whole task",
     grade: "40/50",
+    feedback:
+      "Ms. Bensal asked why I wrote about only two groupmates, and told me she explained it clearly in our recorded lecture. I learned to listen to the full instructions, not only read the table.",
     media: [{ kind: "file", href: "/assets/second-peer-evaluation.pdf", label: "PDF" }],
   },
 ];
