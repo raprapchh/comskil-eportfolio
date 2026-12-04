@@ -56,7 +56,7 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 1 to 2",
-    title: "Grice's Maxims and Business Emails",
+    title: "Grice's Maxims",
     ideas: [
       "Quantity (say enough, not too much), Quality (say only what is true), Relevance (stay on topic), Manner (be clear and in order).",
       'Breaking a maxim on purpose ("flouting") sends a hidden message.',
@@ -114,9 +114,10 @@ export const lessons: Lesson[] = [
   },
   {
     weeks: "Week 10 to 11",
-    title: "Business Communicators (Simon Sinek, Guy Kawasaki, TED/TEDx)",
+    title: "Persuasive Business Communicators (Guy Kawasaki, Vanessa Van Edwards, TED/TEDx)",
     ideas: [
-      "Sinek: start with why. Kawasaki: clarity, value proposition, make meaning.",
+      "Kawasaki: clarity, value proposition, make meaning.",
+      "Van Edwards: nonverbal credibility, warmth first, then competence.",
       "TED/TEDx: practical messages people can act on.",
     ],
     business: "I used Kawasaki and Van Edwards to justify every design in Panaderia Delight.",
@@ -132,6 +133,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-09-18",
     contribution: "Script, filming, CapCut editing",
+    grade: "100/100",
     media: [{ kind: "youtube", id: "W6EnWoTk890" }],
   },
   {
@@ -150,6 +152,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-09-28",
     contribution: "Whole task",
+    grade: "45/45",
     media: [{ kind: "file", href: "/assets/a3-nonverbal-verbal-cues.pdf", label: "PDF" }],
   },
   {
@@ -159,6 +162,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-10-08",
     contribution: "Whole task",
+    grade: "60/60",
     media: [{ kind: "file", href: "/assets/quiz1-part1-npf.pdf", label: "PDF" }],
   },
   {
@@ -182,6 +186,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-10-26",
     contribution: "Whole task",
+    grade: "30/30",
     media: [{ kind: "file", href: "/assets/first-peer-evaluation.pdf", label: "PDF" }],
   },
   {
@@ -191,6 +196,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-11-05",
     contribution: "Whole task",
+    grade: "90/100",
     media: [
       { kind: "file", href: "/assets/mock-cover-letter.pdf", label: "Cover letter (PDF)" },
       { kind: "file", href: "/assets/mock-resume.pdf", label: "Resume (PDF)" },
@@ -205,6 +211,7 @@ export const works: Work[] = [
     date: "2026-11-27",
     contribution:
       "Section 1 Visual and Brand Communication (8 slides: brand identity, menu, social media pages, TikTok script, promo flyer, packaging, Suki Card, Trend Bake poster) + beautify with Andrei and Miguel",
+    grade: "98/100",
     media: [
       { kind: "images", prefix: "panaderia-", alt: "Panaderia Delight, my Visual and Brand Communication section, page" },
       { kind: "file", href: "/assets/panaderia-delight.pdf", label: "Full proposal (PDF)" },
@@ -217,6 +224,7 @@ export const works: Work[] = [
     type: "Individual",
     date: "2026-11-26",
     contribution: "Whole task",
+    grade: "40/50",
     media: [{ kind: "file", href: "/assets/second-peer-evaluation.pdf", label: "PDF" }],
   },
 ];
@@ -309,4 +317,4 @@ export const closingVideo: { id: string; title: string } | null = null;
 
 // Required by the syllabus, shown in the footer of every page.
 export const aiDeclaration =
-  "I used Claude (Anthropic) to organize the structure of this portfolio, to draft first versions of some texts that I then rewrote in my own words, and to check grammar. All works shown here are my own outputs from the term. My face and voice in the videos are not edited by AI.";
+  "I used Claude (Anthropic) to build the website, and check my grammer if i didn't do any mistakes in my own words. All the works here are mine, from this term.";
