@@ -317,4 +317,4 @@ export const closingVideo: { id: string; title: string } | null = null;
 
 // Required by the syllabus, shown in the footer of every page.
 export const aiDeclaration =
-  "I used Claude (Anthropic) to build the website, and check my grammar if i didn't do any mistakes in my own words. All the works here are mine, from this term.";
+  "I used Claude (Anthropic) to build the website, and check my grammar if I didn't do any mistakes in my own words. All the works here are mine, from this term.";
